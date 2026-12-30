@@ -1,0 +1,49 @@
+[
+ {
+  "title": "Advances in Hosting Capacity",
+  "date": "December 2024",
+  "length": "3 days",
+  "about": "A thorough and international overview of the fundamental, advanced, and practical aspects of assessing the ability of existing electricity distribution infrastructure to accommodate distributed energy resources.",
+  "includes": "Videos, slides and hands-on notebooks",
+  "link": "https://electrical.eng.unimelb.edu.au/power-energy/courses/2024-12",
+  "topics": [
+   "Basics of hosting capacity",
+   "Hosting capacity challenges",
+   "Making large-scale hosting capacity calculations a reality",
+   "Online platform “DER and Network Vision”",
+   "Data-driven advances in hosting capacity",
+   "What is next for hosting capacity?"
+  ]
+ },
+ {
+  "title": "Operating Envelopes and Their Implementation",
+  "date": "March 2024",
+  "length": "2 days",
+  "about": "Basic, advanced, and practical aspects of using operating envelopes in distribution companies, including actual implementations in Australia and hands-on calculations.",
+  "includes": "Videos, slides and code",
+  "link": "https://electrical.eng.unimelb.edu.au/power-energy/courses/2024-03",
+  "topics": [
+   "Basics of operating envelopes",
+   "Different implementations",
+   "The bigger picture",
+   "Actual implementation in Australia",
+   "Operating envelopes as business as usual",
+   "Hands-on calculations"
+  ]
+ },
+ {
+  "title": "Advanced Modelling of DER-Rich Active Distribution Networks",
+  "date": "July 2021",
+  "length": "5 days, PhD level",
+  "about": "Modelling of active distribution networks with high penetrations of DER. With Prof Steven Low, Dr Maria Vrakopoulou and Prof Pierluigi Mancarella.",
+  "includes": "Videos, plus slides and code for Prof Ochoa's day",
+  "link": "https://electrical.eng.unimelb.edu.au/power-energy/courses/2021-07",
+  "topics": [
+   "Optimal power flow and convex relaxations",
+   "Optimal power flow for distribution networks",
+   "Orchestration of DER and active distribution networks",
+   "Decision-making under uncertainty due to renewables",
+   "DER flexibility and techno-economic modelling"
+  ]
+ }
+]

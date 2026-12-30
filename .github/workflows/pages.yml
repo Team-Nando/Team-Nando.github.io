@@ -1,0 +1,59 @@
+# Builds the site and publishes it to GitHub Pages: on every push to main, and every day to pick up changes in the Google Sheets.
+name: Publish website
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 16 * * *" # early morning in Melbourne
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Copy the lists from the Google Sheets
+        id: lists
+        continue-on-error: true
+        run: python update_lists.py
+      - name: Build, with the last good lists if the new ones fail
+        id: build
+        run: |
+          if ! python build.py; then
+            echo "::warning title=Lists not updated::The site could not be built with the new lists, so it keeps the last good ones."
+            git checkout -- content
+            python build.py
+            echo "failed=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Keep the new lists
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # GitHub stops daily runs after 60 days without a commit, so note the date once a month
+          date -u +%Y-%m > content/last-check.txt
+          git add content
+          if ! git diff --cached --quiet; then
+            git commit -m "Update lists from the Google Sheets"
+            git push
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Report a list that could not be updated
+        if: steps.lists.outcome == 'failure' || steps.build.outputs.failed == 'yes'
+        run: |
+          echo "The site is published, but at least one list could not be updated. See the warnings above."
+          exit 1

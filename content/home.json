@@ -1,0 +1,165 @@
+{
+ "topics": [
+  {
+   "title": "Hosting Capacity",
+   "courses": [
+    "Advances in Hosting Capacity"
+   ],
+   "webinars": [
+    {
+     "title": "The Future of DER Hosting Capacity and Operating Envelopes",
+     "link": "https://www.youtube.com/watch?v=8NVgXrasKTQ"
+    },
+    {
+     "title": "Solar PV Hosting Capacity Using Traditional Solutions",
+     "link": "https://youtu.be/g5CnEflAcMI"
+    },
+    {
+     "title": "Solar PV Hosting Capacity Using Non-Traditional Solutions",
+     "link": "https://youtu.be/smRtEAmzyag"
+    },
+    {
+     "title": "Smart Meter-Driven Estimation of PV Hosting Capacity",
+     "link": "https://youtu.be/HtM5bNfY1Yc"
+    }
+   ],
+   "reports": [
+    {
+     "title": "Deliverable 6 \"Consolidation of Findings (Final Report)\"",
+     "link": "https://www.researchgate.net/publication/349312771_Deliverable_6_Consolidation_of_Findings_Final_Report"
+    },
+    {
+     "title": "Deliverable 4 \"Non-Traditional Solutions\"",
+     "link": "https://www.researchgate.net/publication/344038943_Deliverable_4_Non-Traditional_Solutions"
+    },
+    {
+     "title": "Deliverable 3 \"Traditional Solutions\"",
+     "link": "https://www.researchgate.net/publication/339472314_Deliverable_3_Traditional_Solutions"
+    }
+   ]
+  },
+  {
+   "title": "Operating Envelopes",
+   "courses": [
+    "Operating Envelopes and Their Implementation"
+   ],
+   "webinars": [
+    {
+     "title": "Using Operating Envelopes Across Australia: Findings and Recommendations",
+     "link": "https://www.youtube.com/watch?v=k8k6HwySMj4"
+    },
+    {
+     "title": "Making Operating Envelopes a Reality: Project EDGE",
+     "link": "https://www.youtube.com/watch?v=N1lFEEcJE88"
+    },
+    {
+     "title": "Using Operating Envelopes to Ensure Network Integrity: From Concept to Reality",
+     "link": "https://youtu.be/KOR8jnMBKQM"
+    }
+   ],
+   "reports": [
+    {
+     "title": "Final Report: Accelerating the Implementation of Operating Envelopes Across Australia",
+     "link": "https://www.researchgate.net/publication/383531215_Accelerating_the_Implementation_of_Operating_Envelopes_Across_Australia"
+    },
+    {
+     "title": "Final Report \"Assessing the Benefits of Using Operating Envelopes to Orchestrate DERs Across Australia\"",
+     "link": "https://www.researchgate.net/publication/370938834_Assessing_the_Benefits_of_Using_Operating_Envelopes_to_Orchestrate_DERs_Across_Australia"
+    },
+    {
+     "title": "Knowledge Sharing Report: Electrical Model Validation and Operating Envelope Calculation",
+     "link": "https://www.researchgate.net/publication/373489887_Knowledge_Sharing_Report_Electrical_Model_Validation_and_Operating_Envelope_Calculation"
+    }
+   ]
+  },
+  {
+   "title": "Data-Driven and Model-Free Approaches",
+   "courses": [],
+   "webinars": [
+    {
+     "title": "Going Model-Free: The Future of Flexible Export Limits",
+     "link": "https://www.youtube.com/watch?v=U-j8J7zRO6o&t=254s"
+    },
+    {
+     "title": "Model-Free DER Hosting Capacity and Operating Envelopes: Project Update",
+     "link": "https://www.youtube.com/watch?v=2ryGG9mXcKE&t=82s"
+    }
+   ],
+   "reports": [
+    {
+     "title": "Final Report: Model-Free Operating Envelopes",
+     "link": "https://www.researchgate.net/publication/374002627_Final_Report_Model-Free_Operating_Envelopes"
+    },
+    {
+     "title": "Final Report: Data-Driven Construction of Detailed Three-Phase LV Network Models",
+     "link": "https://www.researchgate.net/publication/392315507_Final_Report_Data-Driven_Construction_of_Detailed_Three-Phase_LV_Network_Models"
+    },
+    {
+     "title": "Deliverables 3b-4 \"Improved Model-Free Operating Envelopes and Other Considerations\"",
+     "link": "https://www.researchgate.net/publication/368477918_Deliverables_3b-4_Improved_Model-Free_Operating_Envelopes_and_Other_Considerations"
+    }
+   ]
+  },
+  {
+   "title": "Electric Vehicles",
+   "courses": [],
+   "webinars": [
+    {
+     "title": "EV Integration Recommendations and Project Summary",
+     "link": "https://www.youtube.com/watch?v=EdK9NYOz1uo"
+    },
+    {
+     "title": "Managing EVs in Australian Urban and Rural Grids",
+     "link": "https://www.youtube.com/watch?v=37AS1Tl8CLQ"
+    },
+    {
+     "title": "Assessing the Impacts of Electric Vehicles on Australian Urban and Rural Grids",
+     "link": "https://youtu.be/wKjRLcBPC-0"
+    }
+   ],
+   "reports": [
+    {
+     "title": "Milestone 8 \"EV Management and Time-of-Use Tariff Profiles\"",
+     "link": "https://www.researchgate.net/publication/360887067_Milestone_8_EV_Management_and_Time-of-Use_Tariff_Profiles"
+    },
+    {
+     "title": "Milestone 6 \"Network Modelling and EV Impact Assessment\"",
+     "link": "https://www.researchgate.net/publication/354907164_Milestone_6_Network_Modelling_and_EV_Impact_Assessment"
+    }
+   ]
+  },
+  {
+   "title": "Network Modelling and Planning",
+   "courses": [
+    "Advanced Modelling of DER-Rich Active Distribution Networks"
+   ],
+   "webinars": [
+    {
+     "title": "Network Modelling, EV Considerations and Initial Results",
+     "link": "https://youtu.be/cMOC4ZlVhKs"
+    }
+   ],
+   "reports": [
+    {
+     "title": "WP 1.6 Whole-State Network Impact Assessment: Final Report",
+     "link": "https://www.researchgate.net/publication/392364036_WP_16_Whole-State_Network_Impact_Assessment_Final_Report"
+    },
+    {
+     "title": "WP 1.5 Integrated MV-LV Network Studies to Assess Electrification Impact: Final Report",
+     "link": "https://www.researchgate.net/publication/392202535_WP_15_Integrated_MV-LV_Network_Studies_to_Assess_Electrification_Impacts_Final_Report"
+    }
+   ]
+  }
+ ],
+ "projects": [
+  "Data-Driven Construction of Detailed Three-Phase LV Network Models",
+  "Whole-State Network Impact Assessment",
+  "Integrated MV-LV Network Studies to Assess Electrification Impacts",
+  "Accelerating the Implementation of Operating Envelopes Across Australia",
+  "Assessing the Benefits of Using Operating Envelopes to Orchestrate DERs Across Australia",
+  "Model-Free Operating Envelopes at NMI Level",
+  "EDGE",
+  "EV Integration",
+  "Advanced Planning of PV-Rich Distribution Networks"
+ ]
+}
