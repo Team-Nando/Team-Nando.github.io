@@ -155,7 +155,7 @@ def listing(name):
     selects += f'<label>Year<select class="f-y">{options(sorted({x["y"] for x in items}, reverse=True), "All years")}</select></label>'
     body = "".join(f'<section class="g"><h3 id="{"list-" + slug(g)}">{esc(g)}{f"<a href={chr(34)}{esc(site[g])}{chr(34)} aria-label={chr(34)}Website of {esc(g)}{chr(34)}>Website</a>" if g in site else ""}</h3><ul>{"".join(item(x) for x in items if x["g"] == g)}</ul></section>' for g in groups)
     return (f'<div class="lister"><form class="filter" role="search"><label>Search this list<input class="f-s" type="search" placeholder="Title, name or place" autocomplete="off"></label>{selects}</form>'
-            f'<p class="found" role="status"></p>{body}<p class="source"><a href="{sheet_url(name)}">Open this list as a spreadsheet</a></p></div>')
+            f'<p class="found" role="status"></p>{body}<p class="source"><a href="{sheet_url(name)}" target="_blank" rel="noopener" title="Opens in a new tab">Open this list as a spreadsheet</a></p></div>')
 
 
 def report_item(r):
@@ -319,7 +319,7 @@ def menu(current):
 
 def footer():
     return (f'<footer><p>{NAME}</p><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{t}</a></li>" for t, u in FOOTER)}</ul>'
-            f'<p class="sheets">Lists as spreadsheets: {", ".join(f"<a href={chr(34)}{sheet_url(n)}{chr(34)}>{esc(SHORT.get(n, PAGES[n]))}</a>" for n in SHEETS)}</p></footer>')
+            f'<p class="sheets">Lists as spreadsheets: {", ".join(f"<a href={chr(34)}{sheet_url(n)}{chr(34)} target=_blank rel=noopener title={chr(34)}Opens in a new tab{chr(34)}>{esc(SHORT.get(n, PAGES[n]))}</a>" for n in SHEETS)}</p></footer>')
 
 
 def index():
