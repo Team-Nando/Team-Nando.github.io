@@ -170,23 +170,18 @@ def report_item(r):
 def reports(which):
     """Reports of one project, final report first and then newest first.
 
-    which is the project name in technical-reports.csv, = and the title for a single report, or * for reports not shown elsewhere."""
+    which is the project name in technical-reports.csv, or = and the title for a single report.
+    Reports that match no project are only in Technical Reports."""
     body = rows("technical-reports")[1:]
-    shown = re.findall(r"\{\{reports:([^}*]+)\}\}", (ROOT / "pages" / "projects.html").read_text(encoding="utf-8"))
 
     def match(r, w):
         return r[2] == w[1:] if w.startswith("=") else name_of(r[4]) == w
-    if which == "*":
-        found = [r for r in body if not any(match(r, w) for w in shown)]
-    else:
-        found = [r for r in body if match(r, which)]
-        if not found:
-            warn(f"no reports found for '{which}' in pages/projects.html; check the project name in the reports spreadsheet")
-            return ""
+    found = [r for r in body if match(r, which)]
+    if not found:
+        warn(f"no reports found for '{which}' in pages/projects.html; check the project name in the reports spreadsheet")
+        return ""
     found.sort(key=lambda r: not is_final(r[2]))
     items = [report_item(r) for r in found]
-    if which == "*":
-        return f'<ul class="reports">{"".join(items)}</ul>'
     head = 1 if is_final(found[0][2]) or len(items) == 1 else 0
     label = "Other reports from this project" if head else "Reports from this project"
     rest = f'<details><summary>{label}</summary><ul>{"".join(items[head:])}</ul></details>' if items[head:] else ""
