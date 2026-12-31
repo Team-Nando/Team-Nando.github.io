@@ -23,7 +23,7 @@ input,select,button{font:inherit;color:inherit}input,select{width:100%;height:50
 /* page headings and sections */
 .head{background:var(--tint);padding:clamp(26px,4vw,46px) var(--gutter);display:grid;align-items:center}
 .head.photo{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;padding-block:0;padding-right:0}.head.photo h1{padding-block:32px}.head img{width:100%;height:clamp(190px,20vw,260px);object-fit:cover;object-position:50% 40%}
-@media(min-width:761px) and (max-width:1200px){.p-research-team .head.photo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}} /* so the whole team fits in the photo */
+@media(min-width:761px) and (max-width:1200px){:is(.p-research-team,.p-phd-opportunities) .head.photo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}} /* so the whole team fits in the photo */
 .sec{padding:10px var(--gutter)}.tint{background:var(--tint)}.sec:last-child{padding-bottom:48px}.tint,.tint+.sec,.p-index .sec{padding-block:clamp(26px,3.4vw,46px)}
 .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 32px;max-width:1160px}.row>div>:first-child{margin-top:0}.sec:not(.tint) .row{padding-top:12px}
 .c1{grid-column:span 1}.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c9{grid-column:span 9}.c10{grid-column:span 10}.c12{grid-column:span 12}
