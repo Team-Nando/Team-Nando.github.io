@@ -26,6 +26,18 @@ f.oninput=async()=>{drop.hidden=!(await search(f,drop.querySelector('.hits'),dro
 document.addEventListener('click',e=>{if(!box.contains(e.target))drop.hidden=true})}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(menu.classList.contains('open')){show(false);open.focus()}const d=document.querySelector('.drop');if(d)d.hidden=true});
 
+// Past Team Members: a link to a person opens their details
+const reveal=()=>{const x=$(decodeURIComponent(location.hash.slice(1))),d=x&&(x.closest('details')||x.parentElement.querySelector(':scope>details'));if(d&&x.closest('.roster')){d.open=true;x.scrollIntoView()}};
+addEventListener('hashchange',reveal);addEventListener('load',reveal);
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash)setTimeout(reveal)});
+
+// Row of small photos: click one to see it larger
+document.querySelectorAll('.strip').forEach(s=>{const im=[...s.querySelectorAll('img')],d=el('dialog',''),big=new Image,bar=el('div','');let k=0;d.id='photo';d.setAttribute('aria-label','Team photo');
+const to=n=>{k=(n+im.length)%im.length;big.src=im[k].src;big.alt=im[k].alt};
+[['Previous',()=>to(k-1)],['Next',()=>to(k+1)],['Close',()=>d.close()]].forEach(([t,f])=>{const b=el('button',t);b.type='button';b.className='btn';b.onclick=f;bar.append(b)});
+d.append(big,bar);document.body.append(d);d.onclick=e=>{if(e.target===d)d.close()};d.onkeydown=e=>{if(e.key==='ArrowRight')to(k+1);if(e.key==='ArrowLeft')to(k-1)};
+im.forEach((x,n)=>{const b=x.parentElement;b.setAttribute('aria-label','Enlarge photo: '+x.alt);b.onclick=()=>{to(n);d.showModal()}})});
+
 // Long lists: search box and filters
 document.querySelectorAll('.lister').forEach(box=>{const g=c=>box.querySelector(c),rs=[...box.querySelectorAll('.r')],gs=[...box.querySelectorAll('.g')];
 const run=()=>{const w=plain(g('.f-s').value).split(/\s+/).filter(Boolean),p=g('.f-g')?.value,y=g('.f-y').value,m=g('.f-m')?.value;let c=0;
