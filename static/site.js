@@ -15,7 +15,7 @@ const search=async(q,hits,note,max)=>{const w=plain(q.value).split(/\s+/).filter
   hits.textContent='';const r=SITE_INDEX.filter(x=>{x.n??=plain(x.t);return w.every(k=>x.n.includes(k))});
   note.textContent=r.length>max?`Showing the first ${max} results. Add a word to narrow them down.`:r.length?'':'No results. Try fewer words.';
   r.slice(0,max).forEach(x=>{const li=document.createElement('li'),i=Math.max(0,x.n.indexOf(w[0])-60),a=el('a',x.h||(i?'…':'')+x.t.slice(i,i+150)+(x.t.length>i+150?'…':''));
-    a.href=x.l||x.u;a.onclick=()=>{$('search').close();if(q.id==='finder')q.parentElement.querySelector('.drop').hidden=true};li.append(a,el('small',x.p));hits.append(li)});return true};
+    a.href=x.l||x.u;if(x.l){a.target='_blank';a.rel='noopener'}a.onclick=()=>{$('search').close();if(q.id==='finder')q.parentElement.querySelector('.drop').hidden=true};li.append(a,el('small',x.p));hits.append(li)});return true};
 const dlg=$('search'),q=$('q');
 $('find').onclick=()=>{show(false);dlg.showModal();q.focus()};
 q.addEventListener('input',()=>search(q,$('hits'),$('note'),40));

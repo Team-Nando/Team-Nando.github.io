@@ -10,7 +10,7 @@ Page text is in pages/, the lists of papers, reports and talks in content/, styl
 import base64, csv, html, json, re, shutil, sys
 from datetime import datetime
 from pathlib import Path
-from update_lists import SHEETS, sheet_url
+from update_lists import sheet_url
 
 ROOT = Path(__file__).parent
 SITE = "https://team-nando.github.io/"
@@ -154,8 +154,8 @@ def listing(name):
         selects += f'<label>Show<select class="f-m">{options(["Video", "Slides"], "All talks")}</select></label>'
     selects += f'<label>Year<select class="f-y">{options(sorted({x["y"] for x in items}, reverse=True), "All years")}</select></label>'
     body = "".join(f'<section class="g"><h3 id="{"list-" + slug(g)}">{esc(g)}{f"<a href={chr(34)}{esc(site[g])}{chr(34)} aria-label={chr(34)}Website of {esc(g)}{chr(34)}>Website</a>" if g in site else ""}</h3><ul>{"".join(item(x) for x in items if x["g"] == g)}</ul></section>' for g in groups)
-    return (f'<div class="lister"><form class="filter" role="search"><label>Search this list<input class="f-s" type="search" placeholder="Title, name or place" autocomplete="off"></label>{selects}</form>'
-            f'<p class="found" role="status"></p>{body}<p class="source"><a href="{sheet_url(name)}" target="_blank" rel="noopener" title="Opens in a new tab">Open this list as a spreadsheet</a></p></div>')
+    return (f'<div class="lister"><p class="source"><a href="{sheet_url(name)}">Open this list as a spreadsheet</a></p><form class="filter" role="search"><label>Search this list<input class="f-s" type="search" placeholder="Title, name or place" autocomplete="off"></label>{selects}</form>'
+            f'<p class="found" role="status"></p>{body}</div>')
 
 
 def report_item(r):
@@ -318,8 +318,7 @@ def menu(current):
 
 
 def footer():
-    return (f'<footer><p>{NAME}</p><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{t}</a></li>" for t, u in FOOTER)}</ul>'
-            f'<p class="sheets">Lists as spreadsheets: {", ".join(f"<a href={chr(34)}{sheet_url(n)}{chr(34)} target=_blank rel=noopener title={chr(34)}Opens in a new tab{chr(34)}>{esc(SHORT.get(n, PAGES[n]))}</a>" for n in SHEETS)}</p></footer>')
+    return (f'<footer><p>{NAME}</p><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{t}</a></li>" for t, u in FOOTER)}</ul></footer>')
 
 
 def index():
@@ -347,6 +346,11 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 DESC = "Prof Nando Ochoa, Professor of Smart Grids and Power Systems at The University of Melbourne. Electricity distribution networks, DER integration, and data-driven and AI techniques."
 
 
+def new_tab(s):
+    """Links that leave the website open in a new tab."""
+    return re.sub(r'<a (?=[^>]*href="https?://)(?![^>]*href="' + re.escape(SITE) + ')', '<a target="_blank" rel="noopener" ', s)
+
+
 def build():
     dist = ROOT / "dist"
     shutil.rmtree(dist, ignore_errors=True)
@@ -358,7 +362,7 @@ def build():
         (dist / f"{slug}.html").write_text(
             f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>'
             f'<meta name="description" content="{DESC}"><link rel="canonical" href="{SITE}{"" if slug == "index" else slug + ".html"}"><meta property="og:title" content="{esc(full)}"><meta property="og:image" content="{SITE}img/home-2.jpg">'
-            f'<link rel="icon" href="icon.svg">{FONTS}<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"></head><body>\n{menu(slug)}\n<main id="content" class="p-{slug}">\n{page(slug)}\n</main>\n{footer()}\n<script src="site.js"></script></body></html>\n', encoding="utf-8")
+            f'<link rel="icon" href="icon.svg">{FONTS}<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"></head><body>\n{menu(slug)}\n<main id="content" class="p-{slug}">\n{new_tab(page(slug))}\n</main>\n{new_tab(footer())}\n<script src="site.js"></script></body></html>\n', encoding="utf-8")
     print("Built", dist)
 
 
@@ -387,7 +391,7 @@ el&&el!==v?el.scrollIntoView():scrollTo(0,0)};addEventListener('hashchange',go);
     desc = "Preview of a personal academic website on smart grids and electricity distribution networks, in teal and white with a side menu. Browse courses and webinars, research, projects, team, publications, research tools, talks, a brief CV and contact details, or search the site."
     Path(target).write_text(
         f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nando Ochoa website</title><meta name="claude:search" content="{desc}">'
-        f'{FONTS}<style>{css}</style></head><body>{relink(menu("index"))}<main id="content">{body}</main>{footer()}<script>window.SITE_INDEX={json.dumps(idx, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>'
+        f'{FONTS}<style>{css}</style></head><body>{relink(menu("index"))}<main id="content">{new_tab(body)}</main>{new_tab(footer())}<script>window.SITE_INDEX={json.dumps(idx, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>'
         f'<script>{(ROOT / "static/site.js").read_text(encoding="utf-8")}</script><script>{router}</script></body></html>', encoding="utf-8")
     print("Preview", target)
 
