@@ -7,7 +7,7 @@
 
 Page text is in pages/, the lists of papers, reports and talks in content/, styles and photos in static/.
 """
-import base64, csv, html, json, re, shutil, sys
+import base64, csv, hashlib, html, json, re, shutil, sys
 from datetime import datetime
 from pathlib import Path
 from update_lists import sheet_url
@@ -15,7 +15,7 @@ from update_lists import sheet_url
 ROOT = Path(__file__).parent
 SITE = "https://team-nando.github.io/"
 NAME = "Prof Luis(Nando) Ochoa"
-# The menu: (page, page title, sub-pages). Without a page, the item only shows or hides its sub-pages. SHORT holds shorter labels for the menu.
+# The menu: (page, page title, sub-pages). Without a page, the item is only a label for its sub-pages. SHORT holds shorter labels for the menu.
 MENU = [
     ("index", "Home", []),
     ("courses-and-webinars", "Courses and Webinars", []),
@@ -308,9 +308,8 @@ def menu(current):
     for s, t, sub in MENU:
         if sub:
             on = current == s or current in dict(sub)
-            opened = f'type="button" aria-expanded="{str(on).lower()}"'
-            top = f'{link(s, t)}<button class="tog" {opened} aria-label="Show pages in {esc(t)}"></button>' if s else f'<button class="tog group" {opened}>{esc(t)}</button>'
-            out.append(f'<li>{top}<ul{"" if on else " hidden"}>'
+            top = link(s, t) if s else f'<span class="label">{esc(t)}</span>'
+            out.append(f'<li>{top}<button class="tog" type="button" aria-expanded="{str(on).lower()}" aria-label="Show pages in {esc(t)}"></button><ul{"" if on else " hidden"}>'
                        + "".join(f"<li>{link(*p)}</li>" for p in sub) + "</ul></li>")
         else:
             out.append(f"<li>{link(s, t)}</li>")
@@ -354,6 +353,11 @@ def new_tab(s):
     return re.sub(r'<a (?=[^>]*href="https?://)(?![^>]*href="' + re.escape(SITE) + ')', '<a target="_blank" rel="noopener" ', s)
 
 
+def versioned(name):
+    """The address of a style or script file, with a mark that changes when the file does, so browsers never mix old and new files."""
+    return f"{name}?v={hashlib.sha256((ROOT / 'static' / name).read_bytes()).hexdigest()[:8]}"
+
+
 def build():
     dist = ROOT / "dist"
     shutil.rmtree(dist, ignore_errors=True)
@@ -365,7 +369,7 @@ def build():
         (dist / f"{slug}.html").write_text(
             f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>'
             f'<meta name="description" content="{DESC}"><link rel="canonical" href="{SITE}{"" if slug == "index" else slug + ".html"}"><meta property="og:title" content="{esc(full)}"><meta property="og:image" content="{SITE}img/home-2.jpg">'
-            f'<link rel="icon" href="icon.svg">{FONTS}<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"></head><body>\n{menu(slug)}\n<main id="content" class="p-{slug}">\n{new_tab(page(slug))}\n</main>\n{new_tab(footer())}\n<script src="site.js"></script></body></html>\n', encoding="utf-8")
+            f'<link rel="icon" href="icon.svg">{FONTS}<link rel="stylesheet" href="{versioned("style.css")}"><link rel="stylesheet" href="{versioned("layout.css")}"></head><body>\n{menu(slug)}\n<main id="content" class="p-{slug}">\n{new_tab(page(slug))}\n</main>\n{new_tab(footer())}\n<script src="{versioned("site.js")}"></script></body></html>\n', encoding="utf-8")
     for old, new in MOVED.items():
         (dist / f"{old}.html").write_text(f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><title>{esc(PAGES[new])}</title><link rel="canonical" href="{SITE}{new}.html">'
                                           f'<meta http-equiv="refresh" content="0; url={new}.html"></head><body><p><a href="{new}.html">{esc(PAGES[new])}</a></p></body></html>\n', encoding="utf-8")
