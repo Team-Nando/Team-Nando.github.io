@@ -19,7 +19,7 @@ NAME = "Prof Luis(Nando) Ochoa"
 MENU = [
     ("index", "Home", []),
     ("courses-and-webinars", "Courses and Webinars", []),
-    ("research", "Research", [("projects", "Projects"), ("research-team", "Research Team"), ("team-awards", "Team Awards"),
+    (None, "Research", [("projects", "Projects"), ("research-team", "Research Team"), ("team-awards", "Team Awards"),
                               ("past-team-members", "Past Team Members"), ("phd-opportunities", "PhD Opportunities")]),
     (None, "Publications", [("journal-papers", "Journal Papers"), ("conference-papers", "Conference Papers"),
                                       ("technical-reports", "Technical Reports"), ("phdmphil-theses", "PhD/MPhil Theses")]),
@@ -32,7 +32,7 @@ MENU = [
 SHORT = {"invited-talks-webinars-and-tutorials": "Invited Talks", "ieee-pes-distinguished-lecturer-program-dlp": "Distinguished Lecturer"}
 FOOTER = [("Research Gate", "https://www.researchgate.net/profile/Luisnando_Ochoa"), ("GitHub", "https://github.com/Team-Nando"), ("LinkedIn", "http://www.linkedin.com/in/lochoa"),
           ("Google Scholar", "http://scholar.google.co.uk/citations?user=IGLh94kAAAAJ"), ("Scopus", "http://www.scopus.com/authid/detail.url?authorId=9743335100")]
-MOVED = {"publications": "journal-papers"}  # old address: the page it now leads to
+MOVED = {"publications": "journal-papers", "research": "projects"}  # old addresses: the pages they now lead to
 PAGES = dict(p for s, t, sub in MENU for p in [(s, t), *sub] if p[0])
 esc = html.escape
 
