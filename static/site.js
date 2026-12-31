@@ -27,7 +27,7 @@ document.addEventListener('click',e=>{if(!box.contains(e.target))drop.hidden=tru
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(menu.classList.contains('open')){show(false);open.focus()}const d=document.querySelector('.drop');if(d)d.hidden=true});
 
 // Past Team Members: a link to a person opens their details
-const reveal=()=>{const x=$(decodeURIComponent(location.hash.slice(1))),d=x&&(x.closest('details')||x.parentElement.querySelector(':scope>details'));if(d&&x.closest('.roster')){d.open=true;x.scrollIntoView()}};
+const reveal=()=>{const x=$(decodeURIComponent(location.hash.slice(1))),d=x&&(x.closest('details')||x.querySelector(':scope>details')||x.parentElement.querySelector(':scope>details'));if(d&&x.closest('.roster')){d.open=true;x.scrollIntoView()}};
 addEventListener('hashchange',reveal);addEventListener('load',reveal);
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash)setTimeout(reveal)});
 
