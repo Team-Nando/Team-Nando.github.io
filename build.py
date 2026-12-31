@@ -15,13 +15,13 @@ from update_lists import sheet_url
 ROOT = Path(__file__).parent
 SITE = "https://team-nando.github.io/"
 NAME = "Prof Luis(Nando) Ochoa"
-# The menu: (page, page title, sub-pages). SHORT holds shorter labels for the menu.
+# The menu: (page, page title, sub-pages). Without a page, the item only shows or hides its sub-pages. SHORT holds shorter labels for the menu.
 MENU = [
     ("index", "Home", []),
     ("courses-and-webinars", "Courses and Webinars", []),
     ("research", "Research", [("projects", "Projects"), ("research-team", "Research Team"), ("team-awards", "Team Awards"),
                               ("past-team-members", "Past Team Members"), ("phd-opportunities", "PhD Opportunities")]),
-    ("publications", "Publications", [("journal-papers", "Journal Papers"), ("conference-papers", "Conference Papers"),
+    (None, "Publications", [("journal-papers", "Journal Papers"), ("conference-papers", "Conference Papers"),
                                       ("technical-reports", "Technical Reports"), ("phdmphil-theses", "PhD/MPhil Theses")]),
     ("research-tools", "Research Tools", []),
     ("invited-talks-webinars-and-tutorials", "Invited Talks, Webinars and Tutorials", []),
@@ -32,7 +32,8 @@ MENU = [
 SHORT = {"invited-talks-webinars-and-tutorials": "Invited Talks", "ieee-pes-distinguished-lecturer-program-dlp": "Distinguished Lecturer"}
 FOOTER = [("Research Gate", "https://www.researchgate.net/profile/Luisnando_Ochoa"), ("GitHub", "https://github.com/Team-Nando"), ("LinkedIn", "http://www.linkedin.com/in/lochoa"),
           ("Google Scholar", "http://scholar.google.co.uk/citations?user=IGLh94kAAAAJ"), ("Scopus", "http://www.scopus.com/authid/detail.url?authorId=9743335100")]
-PAGES = dict(p for s, t, sub in MENU for p in [(s, t), *sub])
+MOVED = {"publications": "journal-papers"}  # old address: the page it now leads to
+PAGES = dict(p for s, t, sub in MENU for p in [(s, t), *sub] if p[0])
 esc = html.escape
 
 
@@ -307,7 +308,9 @@ def menu(current):
     for s, t, sub in MENU:
         if sub:
             on = current == s or current in dict(sub)
-            out.append(f'<li>{link(s, t)}<button class="tog" type="button" aria-expanded="{str(on).lower()}" aria-label="Show pages in {esc(t)}"></button><ul{"" if on else " hidden"}>'
+            opened = f'type="button" aria-expanded="{str(on).lower()}"'
+            top = f'{link(s, t)}<button class="tog" {opened} aria-label="Show pages in {esc(t)}"></button>' if s else f'<button class="tog group" {opened}>{esc(t)}</button>'
+            out.append(f'<li>{top}<ul{"" if on else " hidden"}>'
                        + "".join(f"<li>{link(*p)}</li>" for p in sub) + "</ul></li>")
         else:
             out.append(f"<li>{link(s, t)}</li>")
@@ -363,6 +366,9 @@ def build():
             f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>'
             f'<meta name="description" content="{DESC}"><link rel="canonical" href="{SITE}{"" if slug == "index" else slug + ".html"}"><meta property="og:title" content="{esc(full)}"><meta property="og:image" content="{SITE}img/home-2.jpg">'
             f'<link rel="icon" href="icon.svg">{FONTS}<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"></head><body>\n{menu(slug)}\n<main id="content" class="p-{slug}">\n{new_tab(page(slug))}\n</main>\n{new_tab(footer())}\n<script src="site.js"></script></body></html>\n', encoding="utf-8")
+    for old, new in MOVED.items():
+        (dist / f"{old}.html").write_text(f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><title>{esc(PAGES[new])}</title><link rel="canonical" href="{SITE}{new}.html">'
+                                          f'<meta http-equiv="refresh" content="0; url={new}.html"></head><body><p><a href="{new}.html">{esc(PAGES[new])}</a></p></body></html>\n', encoding="utf-8")
     print("Built", dist)
 
 
