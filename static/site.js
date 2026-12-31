@@ -31,6 +31,12 @@ const reveal=()=>{const x=$(decodeURIComponent(location.hash.slice(1))),d=x&&(x.
 addEventListener('hashchange',reveal);addEventListener('load',reveal);
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash)setTimeout(reveal)});
 
+// Projects: the topic buttons show the projects of one topic
+document.querySelectorAll('.pick').forEach(p=>{const bs=[...p.children],ls=[...document.querySelectorAll('.proj')];
+const to=k=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));ls.forEach(u=>{let on=false;[...u.children].forEach(x=>{x.hidden=!!k&&!x.dataset.t.split(' ').includes(k);on||=!x.hidden});u.hidden=u.previousElementSibling.hidden=!on})};
+const linked=()=>{const x=location.hash&&$(decodeURIComponent(location.hash.slice(1)));if(x&&x.closest('.proj [hidden],.proj[hidden]')){to('');reveal()}};
+bs.forEach(b=>b.onclick=()=>to(b.dataset.k));p.hidden=false;addEventListener('hashchange',linked)});
+
 // Row of small photos: click one to see it larger
 document.querySelectorAll('.strip').forEach(s=>{const im=[...s.querySelectorAll('img')],d=el('dialog',''),big=new Image,bar=el('div','');let k=0;d.id='photo';d.setAttribute('aria-label','Team photo');
 const to=n=>{k=(n+im.length)%im.length;big.src=im[k].src;big.alt=im[k].alt};

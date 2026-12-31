@@ -181,11 +181,8 @@ def reports(which):
         warn(f"no reports found for '{which}' in pages/projects.html; check the project name in the reports spreadsheet")
         return ""
     found.sort(key=lambda r: not is_final(r[2]))
-    items = [report_item(r) for r in found]
-    head = 1 if is_final(found[0][2]) or len(items) == 1 else 0
-    label = "Other reports from this project" if head else "Reports from this project"
-    rest = f'<details><summary>{label}</summary><ul>{"".join(items[head:])}</ul></details>' if items[head:] else ""
-    return f'<div class="reports">{"<ul>" + items[0] + "</ul>" if head else ""}{rest}</div>'
+    items = "".join(report_item(r) for r in found)
+    return f'<li>{"Reports" if len(found) > 1 else "Report"}:<ul>{items}</ul></li>'
 
 
 COURSES = json.loads((ROOT / "content" / "courses.json").read_text(encoding="utf-8"))
