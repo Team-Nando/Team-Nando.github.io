@@ -32,7 +32,7 @@ MENU = [
 ]
 SHORT = {"invited-talks-webinars-and-tutorials": "Invited Talks", "ieee-pes-distinguished-lecturer-program-dlp": "Distinguished Lecturer"}
 PROFILES = [("Google Scholar", "https://scholar.google.com/citations?user=IGLh94kAAAAJ"), ("LinkedIn", "https://www.linkedin.com/in/lochoa"),
-            ("GitHub (tools and courses)", "https://github.com/Team-Nando"), ("Research Gate", "https://www.researchgate.net/profile/Luisnando-Ochoa-2")]
+            ("GitHub", "https://github.com/Team-Nando"), ("Research Gate", "https://www.researchgate.net/profile/Luisnando-Ochoa-2")]
 MOVED = {"publications": "journal-papers", "research": "projects"}  # old addresses: the pages they now lead to
 PAGES = dict(p for s, t, sub in MENU for p in [(s, t), *sub] if p[0])
 esc = html.escape
