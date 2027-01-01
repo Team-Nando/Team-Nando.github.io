@@ -319,7 +319,7 @@ def profiles():
 
 
 def footer():
-    return f'<footer><p><strong>{NAME}</strong>, The University of Melbourne <a href="contact.html">Contact</a></p>{profiles()}</footer>'
+    return f'<footer><p><strong>Prof Nando Ochoa</strong>, The University of Melbourne <a href="contact.html">Contact</a></p>{profiles()}</footer>'
 
 
 def index():
