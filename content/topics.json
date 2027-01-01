@@ -1,0 +1,438 @@
+[
+ {
+  "id": "opendss-for-beginners",
+  "title": "OpenDSS for Beginners",
+  "short": "First steps in modelling distribution networks"
+ },
+ {
+  "id": "hosting-capacity",
+  "title": "Hosting Capacity",
+  "short": "How much solar PV and other DER a network can take",
+  "courses": [
+   "Advances in Hosting Capacity"
+  ],
+  "webinars": [
+   {
+    "title": "Solar PV Hosting Capacity Using Traditional Solutions",
+    "link": "https://youtu.be/g5CnEflAcMI"
+   },
+   {
+    "title": "Solar PV Hosting Capacity Using Non-Traditional Solutions",
+    "link": "https://youtu.be/smRtEAmzyag"
+   },
+   {
+    "title": "Advanced Planning of PV-Rich Distribution Networks Project: Consolidation of Findings",
+    "link": "https://youtu.be/XdeLaermDyA"
+   },
+   {
+    "title": "Smart Meter-Driven Estimation of PV Hosting Capacity",
+    "link": "https://youtu.be/HtM5bNfY1Yc"
+   },
+   {
+    "title": "The Future of DER Hosting Capacity and Operating Envelopes",
+    "link": "https://www.youtube.com/watch?v=8NVgXrasKTQ"
+   }
+  ],
+  "tutorials": [
+   "https://www.researchgate.net/publication/375666598_Quantifying_the_DER_Hosting_Capacity_of_Distribution_Networks_Models_Considerations_and_Tools"
+  ],
+  "projects": [
+   {
+    "title": "Advanced Planning of PV-Rich Distribution Networks",
+    "at": "advanced-planning-of-pv-rich-distribution-networks",
+    "reports": [
+     {
+      "title": "Deliverable 6 \"Consolidation of Findings (Final Report)\"",
+      "link": "https://www.researchgate.net/publication/349312771_Deliverable_6_Consolidation_of_Findings_Final_Report"
+     },
+     {
+      "title": "Deliverable 4 \"Non-Traditional Solutions\"",
+      "link": "https://www.researchgate.net/publication/344038943_Deliverable_4_Non-Traditional_Solutions"
+     },
+     {
+      "title": "Deliverable 3 \"Traditional Solutions\"",
+      "link": "https://www.researchgate.net/publication/339472314_Deliverable_3_Traditional_Solutions"
+     }
+    ]
+   },
+   {
+    "title": "Assessment of Integration Solution Methods for Increasing PV Hosting Capacity",
+    "at": "assessment-of-integration-solution-methods-for-increasing-pv-hosting-capacity",
+    "reports": [
+     {
+      "title": "Task 2 \"Integration Solutions Initial Detailed Assessment Methodology\"",
+      "link": "https://www.researchgate.net/publication/332183364_Task_2_Integration_Solutions_Initial_Detailed_Assessment_Methodology"
+     }
+    ]
+   },
+   {
+    "title": "Solar PV Penetration and HV-LV Network Impacts",
+    "at": "solar-pv-penetration-and-hv-lv-network-impacts",
+    "reports": [
+     {
+      "title": "Deliverable 3 \"Analysis of Network Impacts due to Solar PV\"",
+      "link": "https://www.researchgate.net/publication/324942380_Deliverable_3_Analysis_of_Network_Impacts_due_to_Solar_PV"
+     }
+    ]
+   },
+   {
+    "title": "WISE PV: Whole system Impacts and Socio-Economics of wide scale PV integration",
+    "at": "wise-pv-whole-system-impacts-and-socio-economics-of-wide-scale-pv-integration",
+    "reports": [
+     {
+      "title": "Final Report for WP 1.1 and 1.2 \"Wide-Scale Adoption of PV in UK Distribution Networks\"",
+      "link": "https://www.researchgate.net/publication/313038816_Final_Report_for_WP_11_and_12_Wide-Scale_Adoption_of_PV_in_UK_Distribution_Networks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "operating-envelopes",
+  "title": "Operating Envelopes",
+  "short": "How much customers can export and import at a given time",
+  "courses": [
+   "Operating Envelopes and Their Implementation"
+  ],
+  "webinars": [
+   {
+    "title": "Using Operating Envelopes to Ensure Network Integrity: From Concept to Reality",
+    "link": "https://youtu.be/KOR8jnMBKQM"
+   },
+   {
+    "title": "Making Operating Envelopes a Reality: Project EDGE",
+    "link": "https://www.youtube.com/watch?v=N1lFEEcJE88"
+   },
+   {
+    "title": "Using Operating Envelopes Across Australia: Findings and Recommendations",
+    "link": "https://www.youtube.com/watch?v=k8k6HwySMj4"
+   },
+   {
+    "title": "Reactive Power and Voltage Regulation Devices to Enhance Operating Envelopes",
+    "link": "https://youtu.be/UNLI-G5XsQc"
+   },
+   {
+    "title": "Going Model-Free: The Future of Flexible Export Limits",
+    "link": "https://www.youtube.com/watch?v=U-j8J7zRO6o&t=254s"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Accelerating the Implementation of Operating Envelopes Across Australia",
+    "at": "accelerating-the-implementation-of-operating-envelopes-across-australia",
+    "reports": [
+     {
+      "title": "Final Report: Accelerating the Implementation of Operating Envelopes Across Australia",
+      "link": "https://www.researchgate.net/publication/383531215_Accelerating_the_Implementation_of_Operating_Envelopes_Across_Australia"
+     }
+    ]
+   },
+   {
+    "title": "Assessing the Benefits of Using Operating Envelopes to Orchestrate DERs Across Australia",
+    "at": "assessing-the-benefits-of-using-operating-envelopes-to-orchestrate-ders-across-australia",
+    "reports": [
+     {
+      "title": "Final Report \"Assessing the Benefits of Using Operating Envelopes to Orchestrate DERs Across Australia\"",
+      "link": "https://www.researchgate.net/publication/370938834_Assessing_the_Benefits_of_Using_Operating_Envelopes_to_Orchestrate_DERs_Across_Australia"
+     }
+    ]
+   },
+   {
+    "title": "Project EDGE",
+    "at": "project-edge",
+    "reports": [
+     {
+      "title": "Knowledge Sharing Report: Electrical Model Validation and Operating Envelope Calculation",
+      "link": "https://www.researchgate.net/publication/373489887_Knowledge_Sharing_Report_Electrical_Model_Validation_and_Operating_Envelope_Calculation"
+     },
+     {
+      "title": "Deliverable 3A-3B \"Operating Envelopes with Network Optimisation\"",
+      "link": "https://www.researchgate.net/publication/360513899_Deliverable_3A-3B_Operating_Envelopes_with_Network_Optimisation"
+     }
+    ]
+   },
+   {
+    "title": "Model-Free Operating Envelopes at NMI Level",
+    "at": "model-free-operating-envelopes-at-nmi-level",
+    "reports": [
+     {
+      "title": "Final Report: Model-Free Operating Envelopes",
+      "link": "https://www.researchgate.net/publication/374002627_Final_Report_Model-Free_Operating_Envelopes"
+     }
+    ]
+   }
+  ],
+  "articles": [
+   {
+    "title": "Grid and Market Services From the Edge: Using Operating Envelopes to Unlock Network-Aware Bottom-Up Flexibility",
+    "link": "https://doi.org/10.1109/MPE.2021.3072819"
+   }
+  ]
+ },
+ {
+  "id": "der-management",
+  "title": "DER Management and Optimisation",
+  "short": "Active network management and optimal power flow",
+  "courses": [
+   "Advanced Modelling of DER-Rich Active Distribution Networks"
+  ],
+  "webinars": [
+   {
+    "title": "New Approaches for the Control of Future Low Voltage Distribution Networks",
+    "link": "https://resourcecenter.ieee-pes.org/education/webinars/PESVID1185.html"
+   },
+   {
+    "title": "PV-Rich Communities, Storage, and Flexibility: The Need for Distribution System Operators",
+    "link": "https://resourcecenter.smartcities.ieee.org/education/webinars-videos/sgweb0089"
+   },
+   {
+    "title": "Reactive Power and Voltage Regulation Devices to Enhance Operating Envelopes",
+    "link": "https://youtu.be/UNLI-G5XsQc"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Project EDGE",
+    "at": "project-edge",
+    "reports": [
+     {
+      "title": "Deliverable 3A-3B \"Operating Envelopes with Network Optimisation\"",
+      "link": "https://www.researchgate.net/publication/360513899_Deliverable_3A-3B_Operating_Envelopes_with_Network_Optimisation"
+     }
+    ]
+   },
+   {
+    "title": "Active Management of LV Networks",
+    "at": "active-management-of-lv-networks",
+    "reports": [
+     {
+      "title": "Deliverable 2.3 \"Benefits of controlling EVs and PV in combination with other technologies\"",
+      "link": "https://www.researchgate.net/publication/303686962_Deliverable_23_Benefits_of_controlling_EVs_and_PV_in_combination_with_other_technologies"
+     },
+     {
+      "title": "Deliverable 2.4 \"Benefits of adopting storage devices in LV networks\"",
+      "link": "https://www.researchgate.net/publication/309259223_Deliverable_24_Benefits_of_adopting_storage_devices_in_LV_networks"
+     },
+     {
+      "title": "Deliverable 1.2 \"Benefits of OLTC transformers in LV\"",
+      "link": "https://www.researchgate.net/publication/283569568_Deliverable_1.2_Benefits_of_OLTC_transformers_in_LV"
+     }
+    ]
+   },
+   {
+    "title": "Low Voltage Integrated Automation (LoVIA)",
+    "at": "low-voltage-integrated-automation-lovia",
+    "reports": [
+     {
+      "title": "Deliverable 2.2 \"Guidelines, benefits and limitations\"",
+      "link": "https://www.researchgate.net/publication/283569563_Deliverable_2.2_Guidelines_benefits_and_limitations"
+     },
+     {
+      "title": "Deliverable 2.1 \"Scenario-based analysis of the potential benefits from adopting OLTC-fitted transformers\"",
+      "link": "https://www.researchgate.net/publication/283569457_Deliverable_2.1_Scenario-based_analysis_of_the_potential_benefits_from_adopting_OLTC-fitted_transformers"
+     }
+    ]
+   }
+  ],
+  "articles": [
+   {
+    "title": "Paving the way for advanced distribution management systems applications: Making the most of models and data",
+    "link": "https://dx.doi.org/10.1109/MPE.2019.2949442"
+   },
+   {
+    "title": "Unlocking new sources of flexibility: CLASS: The world's largest voltage-led load-management project",
+    "link": "https://dx.doi.org/10.1109/MPE.2017.2660799"
+   }
+  ]
+ },
+ {
+  "id": "electric-vehicles",
+  "title": "Electric Vehicles",
+  "short": "Impacts of EV charging and how to manage them",
+  "courses": [],
+  "webinars": [
+   {
+    "title": "Network Modelling, EV Considerations and Initial Results",
+    "link": "https://youtu.be/cMOC4ZlVhKs"
+   },
+   {
+    "title": "Assessing the Impacts of Electric Vehicles on Australian Urban and Rural Grids",
+    "link": "https://youtu.be/wKjRLcBPC-0"
+   },
+   {
+    "title": "Managing EVs in Australian Urban and Rural Grids",
+    "link": "https://www.youtube.com/watch?v=37AS1Tl8CLQ"
+   },
+   {
+    "title": "EV Integration Recommendations and Project Summary",
+    "link": "https://www.youtube.com/watch?v=EdK9NYOz1uo"
+   },
+   {
+    "title": "EV Charging Impacts on Residential LV Networks",
+    "link": "https://www.youtube.com/watch?v=Ox2bQ4vpLNg"
+   }
+  ],
+  "projects": [
+   {
+    "title": "EV Integration",
+    "at": "ev-integration",
+    "reports": [
+     {
+      "title": "Milestone 8 \"EV Management and Time-of-Use Tariff Profiles\"",
+      "link": "https://www.researchgate.net/publication/360887067_Milestone_8_EV_Management_and_Time-of-Use_Tariff_Profiles"
+     },
+     {
+      "title": "Milestone 6 \"Network Modelling and EV Impact Assessment\"",
+      "link": "https://www.researchgate.net/publication/354907164_Milestone_6_Network_Modelling_and_EV_Impact_Assessment"
+     }
+    ]
+   },
+   {
+    "title": "My Electric Avenue",
+    "at": "my-electric-avenue",
+    "reports": [
+     {
+      "title": "Work Activity 5 \"Esprit-Enabled Deterministic Impact Studies\"",
+      "link": "https://www.researchgate.net/publication/283462005_Work_Activity_5_Esprit-Enabled_Deterministic_Impact_Studies"
+     },
+     {
+      "title": "Work Activity 4 \"Business as Usual Deterministic Impact Studies\"",
+      "link": "https://www.researchgate.net/publication/283569632_Work_Activity_4_Business_as_Usual_Deterministic_Impact_Studies"
+     }
+    ]
+   },
+   {
+    "title": "Active Management of LV Networks",
+    "at": "active-management-of-lv-networks",
+    "reports": [
+     {
+      "title": "Deliverable 2.3 \"Benefits of controlling EVs and PV in combination with other technologies\"",
+      "link": "https://www.researchgate.net/publication/303686962_Deliverable_23_Benefits_of_controlling_EVs_and_PV_in_combination_with_other_technologies"
+     }
+    ]
+   }
+  ],
+  "articles": [
+   {
+    "title": "How electric vehicles and the grid work together: Lessons learned from one of the largest electric vehicle trials in the world",
+    "link": "https://dx.doi.org/10.1109/MPE.2018.2863060"
+   },
+   {
+    "title": "Electric vehicles in Latin America: Slowly but surely toward a clean transport",
+    "link": "http://dx.doi.org/10.1109/MELE.2019.2908791"
+   }
+  ]
+ },
+ {
+  "id": "electrical-model-free-approaches",
+  "title": "Electrical Model-Free Approaches",
+  "short": "Voltage calculations with smart meter data and machine learning",
+  "courses": [
+   "Advances in Hosting Capacity"
+  ],
+  "webinars": [
+   {
+    "title": "The Future of DER Hosting Capacity and Operating Envelopes",
+    "link": "https://www.youtube.com/watch?v=8NVgXrasKTQ"
+   },
+   {
+    "title": "Model-Free DER Hosting Capacity and Operating Envelopes: Project Update",
+    "link": "https://www.youtube.com/watch?v=2ryGG9mXcKE&t=82s"
+   },
+   {
+    "title": "Going Model-Free: The Future of Flexible Export Limits",
+    "link": "https://www.youtube.com/watch?v=U-j8J7zRO6o&t=254s"
+   },
+   {
+    "title": "Smart Meter-Driven Estimation of PV Hosting Capacity",
+    "link": "https://youtu.be/HtM5bNfY1Yc"
+   }
+  ],
+  "projects": [
+   {
+    "title": "Model-Free Operating Envelopes at NMI Level",
+    "at": "model-free-operating-envelopes-at-nmi-level",
+    "reports": [
+     {
+      "title": "Final Report: Model-Free Operating Envelopes",
+      "link": "https://www.researchgate.net/publication/374002627_Final_Report_Model-Free_Operating_Envelopes"
+     },
+     {
+      "title": "Deliverables 3b-4 \"Improved Model-Free Operating Envelopes and Other Considerations\"",
+      "link": "https://www.researchgate.net/publication/368477918_Deliverables_3b-4_Improved_Model-Free_Operating_Envelopes_and_Other_Considerations"
+     },
+     {
+      "title": "Deliverables 1-2-3a \"Model-Free Voltage Calculations and Operating Envelopes\"",
+      "link": "https://www.researchgate.net/publication/364489130_Deliverables_1-2-3a_Model-Free_Voltage_Calculations_and_Operating_Envelopes"
+     }
+    ]
+   },
+   {
+    "title": "Data-Driven Construction of Detailed Three-Phase LV Network Models",
+    "at": "data-driven-construction-of-detailed-three-phase-lv-network-models",
+    "reports": [
+     {
+      "title": "Final Report: Data-Driven Construction of Detailed Three-Phase LV Network Models",
+      "link": "https://www.researchgate.net/publication/392315507_Final_Report_Data-Driven_Construction_of_Detailed_Three-Phase_LV_Network_Models"
+     }
+    ]
+   }
+  ],
+  "theses": [
+   {
+    "title": "Electrical Model-Free Operation and Planning of DER-Rich Distribution Networks",
+    "link": "https://hdl.handle.net/11343/351602"
+   },
+   {
+    "title": "An Electrical Model-Free Optimal Power Flow for DER-Rich Low Voltage Distribution Networks",
+    "link": "https://hdl.handle.net/11343/355855"
+   }
+  ]
+ },
+ {
+  "id": "networks-and-profiles",
+  "title": "Networks and Profiles",
+  "short": "Realistic MV and LV networks, with demand, PV and EV profiles",
+  "projects": [
+   {
+    "title": "EV Integration",
+    "at": "ev-integration",
+    "reports": [
+     {
+      "title": "Milestone 6 \"Network Modelling and EV Impact Assessment\"",
+      "link": "https://www.researchgate.net/publication/354907164_Milestone_6_Network_Modelling_and_EV_Impact_Assessment"
+     }
+    ]
+   },
+   {
+    "title": "Advanced Planning of PV-Rich Distribution Networks",
+    "at": "advanced-planning-of-pv-rich-distribution-networks",
+    "reports": [
+     {
+      "title": "Deliverable 1 \"HV-LV modelling of selected HV feeders\"",
+      "link": "https://www.researchgate.net/publication/334458042_Deliverable_1_HV-LV_modelling_of_selected_HV_feeders"
+     }
+    ]
+   },
+   {
+    "title": "Low Voltage Network Solutions",
+    "at": "low-voltage-network-solutions",
+    "reports": [
+     {
+      "title": "Deliverable 3.2 \"Production of validated networks\"",
+      "link": "https://www.researchgate.net/publication/283566372_Deliverable_3.2_Production_of_validated_networks"
+     },
+     {
+      "title": "Deliverable 3.7 \"Characterisation of LV networks\"",
+      "link": "https://www.researchgate.net/publication/283569547_Deliverable_3.7_Characterisation_of_LV_networks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "courses-and-webinars",
+  "title": "All Courses and Webinars",
+  "short": "Everything in one list, with videos and slides"
+ }
+]

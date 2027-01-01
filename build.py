@@ -18,22 +18,23 @@ NAME = "Prof Luis(Nando) Ochoa"
 # The menu: (page, page title, sub-pages). Without a page, the item only shows or hides its sub-pages. SHORT holds shorter labels for the menu.
 MENU = [
     ("index", "Home", []),
-    ("courses-and-webinars", "Courses and Webinars", []),
-    (None, "Projects and Team", [("projects", "Projects"), ("research-team", "Research Team"), ("past-team-members", "Past Team Members"),
-                              ("team-awards", "Team Awards")]),
+    (None, "Training", [("opendss-for-beginners", "OpenDSS for Beginners"), ("hosting-capacity", "Hosting Capacity"), ("operating-envelopes", "Operating Envelopes"),
+                        ("der-management", "DER Management and Optimisation"), ("electric-vehicles", "Electric Vehicles"), ("electrical-model-free-approaches", "Electrical Model-Free Approaches"),
+                        ("networks-and-profiles", "Networks and Profiles"), ("courses-and-webinars", "All Courses and Webinars")]),
+    ("projects", "Projects", []),
     (None, "Papers, Reports and Talks", [("journal-papers", "Journal Papers"), ("conference-papers", "Conference Papers"),
                                       ("technical-reports", "Technical Reports"), ("phdmphil-theses", "PhD/MPhil Theses"),
                                       ("invited-talks-webinars-and-tutorials", "Invited Talks, Webinars and Tutorials")]),
-    ("research-tools", "Research Tools", []),
+    (None, "Our Team", [("research-team", "Research Team"), ("past-team-members", "Past Team Members"), ("team-awards", "Team Awards")]),
     ("phd-opportunities", "PhD Opportunities", []),
     ("ieee-pes-distinguished-lecturer-program-dlp", "IEEE PES Distinguished Lecturer Program (DLP)", []),
     ("brief-cv", "Brief CV", []),
     ("contact", "Contact", []),
 ]
-SHORT = {"invited-talks-webinars-and-tutorials": "Invited Talks", "ieee-pes-distinguished-lecturer-program-dlp": "Distinguished Lecturer"}
+SHORT = {"der-management": "DER Management", "invited-talks-webinars-and-tutorials": "Invited Talks", "ieee-pes-distinguished-lecturer-program-dlp": "Distinguished Lecturer"}
 PROFILES = [("Google Scholar", "https://scholar.google.com/citations?user=IGLh94kAAAAJ"), ("LinkedIn", "https://www.linkedin.com/in/lochoa"),
             ("GitHub", "https://github.com/Team-Nando"), ("Research Gate", "https://www.researchgate.net/profile/Luisnando-Ochoa-2")]
-MOVED = {"publications": "journal-papers", "research": "projects"}  # old addresses: the pages they now lead to
+MOVED = {"publications": "journal-papers", "research": "projects", "research-tools": "opendss-for-beginners"}  # old addresses: the pages they now lead to
 PAGES = dict(p for s, t, sub in MENU for p in [(s, t), *sub] if p[0])
 esc = html.escape
 
@@ -233,56 +234,88 @@ def tutorials():
     return f'<ul class="media">{"".join(map(talk_item, found))}</ul>'
 
 
-def quick():
-    """The three buttons at the top of Home."""
-    items = [("courses-and-webinars.html#courses", "Courses", "Hosting capacity, operating envelopes and advanced modelling"),
-             ("courses-and-webinars.html#webinars", "Webinars", "By topic, from operating envelopes to electric vehicles"),
-             ("technical-reports.html", "Reports", "By project, with the final report first")]
-    return ('<nav class="quick" aria-label="Courses, webinars and reports">' + "".join(
-        f'<a href="{u}"><strong>{t}</strong><span>{d}</span></a>' for u, t, d in items) + "</nav>")
+TOPICS = json.loads((ROOT / "content" / "topics.json").read_text(encoding="utf-8"))
 
 
-HOME = json.loads((ROOT / "content" / "home.json").read_text(encoding="utf-8"))
+def topic_buttons():
+    """Home: one button per training topic."""
+    return '<ul class="learn">' + "".join(f'<li><a href="{t["id"]}.html"><strong>{esc(t["title"])}</strong><span>{esc(t["short"])}</span></a></li>' for t in TOPICS) + "</ul>"
 
 
-def topics():
-    """Home: courses, webinars and reports by topic, as chosen in content/home.json."""
-    course = {c["title"]: c["link"] for c in COURSES}
+def learn(t):
+    """A topic page: its courses and webinars, as chosen in content/topics.json."""
+    course = {c["title"]: c for c in COURSES}
+    out = ""
+    for c in (course[x] for x in t["courses"]):
+        out += (f'<article class="card wide"><div><h3>{esc(c["title"])}</h3><p>{esc(c["about"])}</p><p><strong>Includes:</strong> {esc(c["includes"][0].lower() + c["includes"][1:])}. <span class="when">{esc(c["length"])}, {esc(c["date"])}</span></p>'
+                f'<p><a class="btn" href="{esc(c["link"])}">View the free course</a></p></div><ul>{"".join(f"<li>{esc(x)}</li>" for x in c["topics"])}</ul></article>')
+    found = [r for r in (pick(talks(), 8, w) for w in t["webinars"]) if r]
+    slides = [r for r in talks() if link(r[7]) and link(r[7])[1] in t.get("tutorials", [])]
+    return (out + f'<h3>Webinars</h3><ul class="media">{"".join(map(talk_item, found))}</ul>'
+            + (f'<h3>Tutorial Slides</h3><ul class="media">{"".join(map(talk_item, slides))}</ul>' if slides else ""))
+
+
+def deeper(t):
+    """A topic page: its projects, each with its key reports, then magazine articles and theses."""
     all_reports = rows("technical-reports")[1:]
-
-    def block(name, items):
-        return f'<h4>{name}</h4><ul>{"".join(items)}</ul>' if items else ""
-
-    def report_li(r):
-        project = name_of(r[4])
-        note = "" if project.lower() in r[2].lower() else f"<small>{esc({'EDGE': 'Project EDGE'}.get(project, project))}</small>"
-        return f'<li><a href="{esc(link(r[3])[1])}">{esc(r[2])}</a>{note}</li>'
-    return '<div class="topics">' + "".join(
-        f'<section><h3>{esc(t["title"])}</h3>'
-        + block("Course", [f'<li><a href="{esc(course[c])}">{esc(c)}</a></li>' for c in t["courses"]])
-        + block("Webinars", [f'<li><a href="{esc(link(r[8])[1])}">{esc(r[2])}</a></li>' for r in (pick(talks(), 8, w) for w in t["webinars"]) if r])
-        + block("Reports", [report_li(r) for r in (pick(all_reports, 3, w) for w in t["reports"]) if r]) + "</section>" for t in HOME["topics"]) + "</div>"
+    out = more = ""
+    for p in t["projects"]:
+        found = [r for r in (pick(all_reports, 3, w) for w in p["reports"]) if r]
+        out += f'<li><h3><a href="projects.html#{p["at"]}">{esc(p["title"])}</a></h3><ul>{"".join(map(report_item, found))}</ul></li>'
+    for key, one, many in [("articles", "Magazine Article", "Magazine Articles"), ("theses", "PhD Thesis", "PhD Theses")]:
+        items = t.get(key, [])
+        if items:
+            more += f'<h3>{many if len(items) > 1 else one}</h3><ul>{"".join(f'<li><a href="{esc(x["link"])}">{esc(x["title"])}</a></li>' for x in items)}</ul>'
+    return f'<ul class="deeper">{out}</ul>{more}'
 
 
-def home_projects():
-    """Home: the projects chosen in content/home.json, each with a link to its reports."""
-    out = []
-    for p in HOME["projects"]:
-        r = next((r for r in rows("technical-reports")[1:] if name_of(r[4]) == p and link(r[4])), None)
-        if not r:
-            warn(f"the project '{p}' in content/home.json is no longer in the reports spreadsheet, so Home leaves it out")
-            continue
-        name = {"EDGE": "Project EDGE"}.get(p, p)
-        out.append(f'<li><h3><a href="{esc(link(r[4])[1])}">{esc(name)}</a></h3><p>{esc(name_of(r[5]))}</p><p><a href="technical-reports.html#list-{slug(name)}" aria-label="Reports from {esc(name)}">Reports</a></p></li>')
-    return f'<ul class="projects">{"".join(out)}</ul>'
+TRAINING = json.loads((ROOT / "content" / "training.json").read_text(encoding="utf-8"))
 
 
-GENERATED = {"courses": courses, "recordings": recordings, "tutorials": tutorials, "quick": quick, "topics": topics, "home-projects": home_projects, "profiles": lambda: profiles()}
+def go(label, url, about, main=False):
+    """A link to training material. The label is short, so the full name is added for screen readers."""
+    return f'<a{" class=run" if main else ""} href="{esc(url)}" aria-label="{esc(label)}: {esc(about)}">{esc(label)}</a>'
+
+
+def algorithms(a):
+    """The operating envelope algorithms, side by side."""
+    def cell(name, x, title):
+        monitoring, model, colab, files = x
+        return (f'<td data-t="{name}"><p><b>Monitoring:</b> {esc(monitoring)}</p><p><b>Network model:</b> {esc(model)}</p>'
+                f'<p class="go">{go("Run in Colab", colab, f"{title}, {name}", True)}{go("Files on GitHub", files, f"{title}, {name}")}</p></td>')
+    return (f'<h3>{esc(a["title"])}</h3><p>{esc(a["about"])}</p><table class="alg"><thead><tr><th scope="col">Algorithm</th><th scope="col">LV network</th><th scope="col">Integrated MV-LV network</th></tr></thead><tbody>'
+            + "".join(f'<tr><th scope="row">{esc(x["title"])}<span>{esc(x["about"])}</span></th>{cell("LV network", x["lv"], x["title"])}{cell("Integrated MV-LV network", x["mv"], x["title"])}</tr>' for x in a["items"]) + "</tbody></table>")
+
+
+def practise(t):
+    """A topic page: notebooks and files in learning order, from content/training.json."""
+    def step(x):
+        links = "".join(go(n, u, x["title"], n == "Run in Colab") for n, u in x["links"])
+        note = f'<p class="when">{esc(x["note"])}</p>' if x.get("note") else ""
+        return f'<li><div><h3>{esc(x["title"])}</h3><p>{esc(x["about"])}</p>{note}</div><p class="go">{links}</p></li>'
+    steps = t["steps"] + [x for o in TRAINING["tracks"] for x in o["steps"] if x["title"] in t.get("use", [])]  # "use": steps of other topics
+    need = f'<p><strong>You need:</strong> {t["need"]}</p>' if t["need"] else ""
+    tag = "ul" if t.get("plain") or len(steps) == 1 else "ol"
+    start = f' style="counter-reset:step {t["first"] - 1}"' if "first" in t else ""
+    return f'{need}<{tag} class="steps"{start}>{"".join(map(step, steps))}</{tag}>{algorithms(t["algorithms"]) if "algorithms" in t else ""}'
+
+
+TOPIC_PARTS = {"learn": (learn, TOPICS), "practise": (practise, TRAINING["tracks"]), "deeper": (deeper, TOPICS)}
+
+
+def topic_part(m):
+    build_, source = TOPIC_PARTS[m[1]]
+    return build_(next(t for t in source if t["id"] == m[2]))
+
+
+GENERATED = {"topic-buttons": topic_buttons, "courses": courses, "recordings": recordings, "tutorials": tutorials, "profiles": lambda: profiles()}
 
 
 def page(slug, preview=False, text_only=False):
     """The content of a page. text_only leaves out what is built from content/, for the search index."""
-    s = (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8")
+    source = ROOT / "pages" / f"{slug}.html"
+    s = source.read_text(encoding="utf-8")
+    s = re.sub(r"\{\{(learn|practise|deeper):([\w-]+)\}\}", lambda m: "" if text_only else topic_part(m), s)
     s = re.sub(r"\{\{list:([\w-]+)\}\}", lambda m: "" if text_only else listing(m[1]), s)
     s = re.sub(r"\{\{reports:([^}]+)\}\}", lambda m: "" if text_only else reports(m[1]), s)
     s = re.sub(r"\{\{(" + "|".join(GENERATED) + r")\}\}", lambda m: "" if text_only else GENERATED[m[1]](), s)
@@ -300,7 +333,7 @@ def menu(current):
     out = []
     for s, t, sub in MENU:
         if sub:
-            on = current == s or current in dict(sub)
+            on = current in dict(sub)
             opened = f'type="button" aria-expanded="{str(on).lower()}"'
             top = f'{link(s, t)}<button class="tog" {opened} aria-label="Show pages in {esc(t)}"></button>' if s else f'<button class="tog group" {opened}>{esc(t)}</button>'
             out.append(f'<li>{top}<ul{"" if on else " hidden"}>'
@@ -323,13 +356,18 @@ def footer():
 
 
 def index():
-    """Search index: courses, papers, reports and talks, then one entry per paragraph or list item. l is a link to the item itself."""
-    out = [{"u": "courses-and-webinars.html#courses", "p": "Course", "t": f'{c["title"]}. {c["about"]} {", ".join(c["topics"])}', "l": c["link"], "h": c["title"]} for c in COURSES]
+    """Search index: training, courses, papers, reports and talks, then one entry per paragraph or list item. l is a link to the item itself."""
+    out = []
+    for t in TRAINING["tracks"]:
+        out += [{"u": f'{t["id"]}.html', "p": "Training", "t": f'{x["title"]}. {x["about"]} {t["title"]}. training tutorial', "h": x["title"]} for x in t["steps"]]
+        out += [{"u": f'{t["id"]}.html', "p": "Training", "t": f'{x["title"]}. {x["about"]} {t["title"]} algorithm. training', "h": f'{x["title"]} algorithm'} for x in t.get("algorithms", {}).get("items", [])]
+    out += [{"u": "courses-and-webinars.html#courses", "p": "Course", "t": f'{c["title"]}. {c["about"]} {", ".join(c["topics"])}', "l": c["link"], "h": c["title"]} for c in COURSES]
     for name, label in [("technical-reports", "Technical report"), ("invited-talks-webinars-and-tutorials", "Talk"), ("journal-papers", "Journal paper"), ("conference-papers", "Conference paper")]:
         for x in entries(name):
             out.append({"u": f'{name}.html#list-{slug(x["g"])}', "p": "Webinar or recorded talk" if ("Video" in dict(x["more"])) else label,
                         "t": " ".join([x["t"] + ".", x["by"] + ".", x["at"] + ",", x["d"]] + ([x["g"]] if name == "technical-reports" else [])), "l": x["u"], "h": x["t"]})
-    out.sort(key=lambda x: ["Course", "Webinar or recorded talk", "Technical report"].index(x["p"]) if x["p"] in ("Course", "Webinar or recorded talk", "Technical report") else 3)
+    first = ["Training", "Course", "Webinar or recorded talk", "Technical report"]
+    out.sort(key=lambda x: first.index(x["p"]) if x["p"] in first else len(first))
     for page_, title in PAGES.items():
         body, anchor = page(page_, text_only=True), ""
         for m in re.finditer(r"<(h[23]|p|li)\b([^>]*)>(.*?)(?=</?(?:h[23]|p|li|ul|ol|section|div)\b)", body, flags=re.S):
@@ -344,7 +382,7 @@ def index():
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&display=swap">')
-DESC = "Prof Nando Ochoa, Professor of Smart Grids and Power Systems at The University of Melbourne. Electricity distribution networks, DER integration, and data-driven and AI techniques."
+DESC = "Training, research and publications on electricity distribution networks and DER integration, by Prof Nando Ochoa and the Research Team at The University of Melbourne."
 
 
 def new_tab(s):
@@ -397,7 +435,7 @@ const views=[...document.querySelectorAll('.view')],go=()=>{const el=document.ge
 views.forEach(x=>x.hidden=x!==v);document.querySelectorAll('#menu li a').forEach(a=>{const on=a.getAttribute('href')==='#'+v.id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
 if(on){const li=a.parentElement,ul=li.parentElement.hidden?li.parentElement:li.querySelector('ul');if(ul){ul.hidden=false;ul.parentElement.querySelector('.tog').setAttribute('aria-expanded','true')}}});
 el&&el!==v?el.scrollIntoView():scrollTo(0,0)};addEventListener('hashchange',go);go()}""" % json.dumps(store)
-    desc = "Preview of a personal academic website on smart grids and electricity distribution networks, in teal and white with a side menu. Browse courses and webinars, research, projects, team, publications, research tools, talks, a brief CV and contact details, or search the site."
+    desc = "Preview of a personal academic website on smart grids and electricity distribution networks, in teal and white with a side menu. Browse training material, courses and webinars, projects, papers, reports, talks, team, a brief CV and contact details, or search the site."
     Path(target).write_text(
         f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nando Ochoa website</title><meta name="claude:search" content="{desc}">'
         f'{FONTS}<style>{css}</style></head><body>{relink(menu("index"))}<main id="content">{new_tab(body)}</main>{relink(new_tab(footer()))}<script>window.SITE_INDEX={json.dumps(idx, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>'

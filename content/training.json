@@ -1,0 +1,380 @@
+{
+ "tracks": [
+  {
+   "id": "opendss-for-beginners",
+   "title": "OpenDSS For Beginners",
+   "short": "First steps in modelling distribution networks, with slides and files to practise",
+   "about": "Presentations, plus files to run simple simulations on small MV and LV networks. The parts build on each other, so follow them in order.",
+   "need": "OpenDSS, which is free and runs on Windows. Excel or Python from part 5.",
+   "steps": [
+    {
+     "title": "State-of-the-Art Modelling of Distribution Networks",
+     "about": "The challenges that DER bring to distribution companies, and why adequate models matter.",
+     "links": [
+      [
+       "Slides",
+       "https://www.researchgate.net/publication/362693532_OpenDSS_Training_Material_-_Part_1_State-of-the-Art_Modelling_of_Distribution_Networks"
+      ]
+     ]
+    },
+    {
+     "title": "Introduction to OpenDSS",
+     "about": "What OpenDSS is and its key features.",
+     "links": [
+      [
+       "Slides",
+       "https://www.researchgate.net/publication/362693281_OpenDSS_Training_Material_-_Part_2_Introduction_to_OpenDSS"
+      ]
+     ]
+    },
+    {
+     "title": "Simple MV Network",
+     "about": "Build a simple MV network and run hourly time-series analyses with OLTCs and a generator.",
+     "links": [
+      [
+       "Slides",
+       "https://www.researchgate.net/publication/362693534_OpenDSS_Training_Material_-_Part_3_Simple_MV_Network"
+      ],
+      [
+       "Files to practise",
+       "https://www.researchgate.net/publication/362693476_OpenDSS-3-MVzip"
+      ]
+     ]
+    },
+    {
+     "title": "LV Networks 3ph+n",
+     "about": "Model single-phase houses and run minute-by-minute analyses with solar PV.",
+     "links": [
+      [
+       "Slides",
+       "https://www.researchgate.net/publication/362693369_OpenDSS_Training_Material_-_Part_4_LV_Networks_3phn"
+      ],
+      [
+       "Files to practise",
+       "https://www.researchgate.net/publication/362693286_OpenDSS-4-LVzip"
+      ]
+     ]
+    },
+    {
+     "title": "OpenDSS via Excel VBA and COM",
+     "about": "Drive OpenDSS from Excel and do basic control of network elements.",
+     "links": [
+      [
+       "Slides",
+       "https://www.researchgate.net/publication/362693282_OpenDSS_Training_Material_-_Part_5_OpenDSS_via_Excel_VBA_and_COM"
+      ],
+      [
+       "Files to practise",
+       "https://www.researchgate.net/publication/362693478_OpenDSS-5-ExcelVBAzip"
+      ]
+     ]
+    },
+    {
+     "title": "OpenDSS via Python and COM",
+     "about": "Drive OpenDSS from Python, and improve performance when using the COM interface.",
+     "links": [
+      [
+       "Slides",
+       "https://www.researchgate.net/publication/362693371_OpenDSS_Training_Material_-_Part_6_OpenDSS_via_Python_and_COM"
+      ],
+      [
+       "Files to practise",
+       "https://www.researchgate.net/publication/362693540_OpenDSS-6-Pythonzip"
+      ]
+     ]
+    },
+    {
+     "title": "Advanced Analysis",
+     "about": "Realistic studies with multiple demand and PV profiles on a real LV feeder from the UK.",
+     "links": [
+      [
+       "Slides",
+       "https://www.researchgate.net/publication/362693539_OpenDSS_Training_Material_-_Part_7_Advanced_Analysis"
+      ],
+      [
+       "Files to practise",
+       "https://www.researchgate.net/publication/362693543_OpenDSS-7-Adv_ExcelVBAzip"
+      ]
+     ]
+    },
+    {
+     "title": "PV Inverter Functions",
+     "about": "Use the PV inverter functions embedded in OpenDSS.",
+     "links": [
+      [
+       "Slides",
+       "https://www.researchgate.net/publication/362693373_OpenDSS_Training_Material_-_Part_8_PV_Inverter_Functions"
+      ],
+      [
+       "Files to practise",
+       "https://www.researchgate.net/publication/362693380_OpenDSS-8-PV-Inverter-Functions_Pythonzip"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hosting-capacity",
+   "title": "DER Hosting Capacity",
+   "short": "From a first power flow in Python to Monte Carlo studies on an integrated MV-LV network",
+   "about": "Interactive notebooks that take you, step by step, to detailed time-series simulations of the impacts of DER, such as solar PV, on realistic three-phase unbalanced networks.",
+   "need": "The basics of OpenDSS and some coding, but not too advanced.",
+   "first": 0,
+   "steps": [
+    {
+     "title": "Using DSS-Python",
+     "about": "Run OpenDSS directly from Python, and see how it compares with the COM interface.",
+     "links": [
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/Tutorial-DERHostingCapacity-0-dss_python"
+      ]
+     ],
+     "note": "Runs on your own computer, with OpenDSS installed. The COM part needs Windows."
+    },
+    {
+     "title": "Advanced Tools for Three-Phase Unbalanced LV Networks",
+     "about": "Model an LV network, run a power flow, and look at voltage regulation and energy losses.",
+     "links": [
+      [
+       "Run in Colab",
+       "https://colab.research.google.com/github/Team-Nando/Tutorial-DERHostingCapacity-1-AdvancedTools_LV/blob/main/Tutorial-DERHC-1.ipynb"
+      ],
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/Tutorial-DERHostingCapacity-1-AdvancedTools_LV"
+      ]
+     ]
+    },
+    {
+     "title": "Time-Series Analysis and PV Hosting Capacity of LV Networks",
+     "about": "Run time-series power flows with increasing PV penetration to find the hosting capacity of an LV network.",
+     "links": [
+      [
+       "Run in Colab",
+       "https://colab.research.google.com/github/Team-Nando/Tutorial-DERHostingCapacity-2-TimeSeries_LV/blob/main/Tutorial-DERHC-2.ipynb"
+      ],
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/Tutorial-DERHostingCapacity-2-TimeSeries_LV"
+      ]
+     ]
+    },
+    {
+     "title": "Volt-Watt Control and PV Hosting Capacity of LV Networks",
+     "about": "Assess the effects of the Volt-Watt function of PV inverters on voltages and hosting capacity.",
+     "links": [
+      [
+       "Run in Colab",
+       "https://colab.research.google.com/github/Team-Nando/Tutorial-DERHostingCapacity-3-VoltWatt_LV/blob/main/Tutorial-DERHC-3.ipynb"
+      ],
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/Tutorial-DERHostingCapacity-3-VoltWatt_LV"
+      ]
+     ]
+    },
+    {
+     "title": "Monte Carlo Assessment of an Integrated MV-LV Network",
+     "about": "Find the PV hosting capacity of a 22 kV network with its LV networks, considering uncertainties in demand, phase connection, PV generation and PV location.",
+     "links": [
+      [
+       "Run in Colab",
+       "https://colab.research.google.com/github/Team-Nando/Tutorial-DERHostingCapacity-4-MonteCarlo_MV-LV/blob/main/Tutorial-DERHC-4.ipynb"
+      ],
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/Tutorial-DERHostingCapacity-4-MonteCarlo_MV-LV"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "operating-envelopes",
+   "title": "Operating Envelopes",
+   "short": "The basics, then four algorithms on LV and integrated MV-LV networks",
+   "about": "Learn how to calculate export and import limits that keep voltages and asset utilisation within limits. Start with the basics, then compare four algorithms, from the simplest to the most accurate.",
+   "need": "The basics of OpenDSS and Python. The first notebooks of <a href=\"hosting-capacity.html\">Hosting Capacity</a> are a good preparation.",
+   "steps": [
+    {
+     "title": "Operating Envelopes: The Basics",
+     "about": "Define operating envelopes for the customers of an LV network and check the effects with power flows.",
+     "links": [
+      [
+       "Run in Colab",
+       "https://colab.research.google.com/github/Team-Nando/OEs-The-Basics/blob/main/OperatingEnvelopes.ipynb"
+      ],
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/OEs-The-Basics"
+      ]
+     ]
+    }
+   ],
+   "algorithms": {
+    "title": "Operating Envelope Algorithms",
+    "about": "The four algorithms studied in our CSIRO projects. Each one is available for an LV network on its own and for an integrated MV-LV network. The Ideal one is the benchmark for the others.",
+    "items": [
+     {
+      "title": "Asset Capacity",
+      "about": "The simplest. Splits the spare capacity of the assets among active customers. Does not consider voltages.",
+      "lv": [
+       "P and Q at the transformer",
+       "None",
+       "https://colab.research.google.com/github/Team-Nando/OE2-Asset_Capacity/blob/main/OE2-Asset_Capacity.ipynb",
+       "https://github.com/Team-Nando/OE2-Asset_Capacity"
+      ],
+      "mv": [
+       "P, Q and V at the MV and LV head of feeders",
+       "None",
+       "https://colab.research.google.com/github/Team-Nando/OE2-Asset_Capacity_Integrated_MV-LV_Calculation/blob/main/OE2-Asset_Capacity_Integrated_MV-LV_Calculation.ipynb",
+       "https://github.com/Team-Nando/OE2-Asset_Capacity_Integrated_MV-LV_Calculation"
+      ]
+     },
+     {
+      "title": "Asset Capacity & Critical Voltage",
+      "about": "Also estimates the voltage of the critical customer, using a P-V sensitivity curve.",
+      "lv": [
+       "P and Q at the transformer, P and V at the critical customer",
+       "None",
+       "https://colab.research.google.com/github/Team-Nando/OE3-Asset_Capacity_Critical_V/blob/main/OE3-Asset_Capacity_Critical_V.ipynb",
+       "https://github.com/Team-Nando/OE3-Asset_Capacity_Critical_V"
+      ],
+      "mv": [
+       "P, Q and V at the MV and LV head of feeders, P and V at the critical customer of each LV network",
+       "None",
+       "https://colab.research.google.com/github/Team-Nando/OE3-Asset_Capacity_Critical_V_Integrated_MV-LV_Calculation/blob/main/OE3-Asset_Capacity_Critical_V_Integrated_MV-LV_Calculation.ipynb",
+       "https://github.com/Team-Nando/OE3-Asset_Capacity_Critical_V_Integrated_MV-LV_Calculation"
+      ]
+     },
+     {
+      "title": "Asset Capacity & Delta Voltage",
+      "about": "Uses two sensitivity curves to better capture voltage variations coming from the upstream network.",
+      "lv": [
+       "P, Q and V at the transformer, V at the critical customer",
+       "None",
+       "https://colab.research.google.com/github/Team-Nando/OE4-Asset_Capacity_Delta_V/blob/main/OE4-Asset_Capacity_Delta_V.ipynb",
+       "https://github.com/Team-Nando/OE4-Asset_Capacity_Delta_V"
+      ],
+      "mv": [
+       "P, Q and V at the MV and LV head of feeders, V at the critical customer of each LV network",
+       "None",
+       "https://colab.research.google.com/github/Team-Nando/OE4-Asset_Capacity_Delta_V_Integrated_MV-LV_Calculation/blob/main/OE4-Asset_Capacity_Delta_V_Integrated_MV-LV_Calculation.ipynb",
+       "https://github.com/Team-Nando/OE4-Asset_Capacity_Delta_V_Integrated_MV-LV_Calculation"
+      ]
+     },
+     {
+      "title": "Ideal",
+      "about": "The most accurate, as it uses power flows, but it needs a full network model and full monitoring.",
+      "lv": [
+       "P, Q and V at the transformer, P and Q at all customers",
+       "Full three-phase LV model",
+       "https://colab.research.google.com/github/Team-Nando/OE1-Ideal/blob/main/OE1-Ideal.ipynb",
+       "https://github.com/Team-Nando/OE1-Ideal"
+      ],
+      "mv": [
+       "V, I, P and Q at the MV head of feeders, P and Q at all customers",
+       "Full three-phase MV-LV model",
+       "https://colab.research.google.com/github/Team-Nando/OE1-Ideal_Integrated_MV-LV_Calculation/blob/main/OE1-Ideal_Integrated_MV-LV_Calculation.ipynb",
+       "https://github.com/Team-Nando/OE1-Ideal_Integrated_MV-LV_Calculation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "der-management",
+   "title": "DER Management and Optimisation",
+   "short": "Active network management and AC optimal power flow",
+   "about": "Use the flexibility of DER and network elements to solve problems, first with rules and then with optimisation.",
+   "need": "The basics of OpenDSS and Python for the first notebook. AIMMS, with a free licence, for the second.",
+   "steps": [
+    {
+     "title": "Active Network Management of LV Networks",
+     "about": "Assess how the flexibility of network elements, such as OLTCs, can improve voltages in LV networks with solar PV, using a rule-based approach.",
+     "links": [
+      [
+       "Run in Colab",
+       "https://colab.research.google.com/github/Team-Nando/ANM-of-LV-Networks-Rule-Based-Approach/blob/main/ActiveNetworkManagement.ipynb"
+      ],
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/ANM-of-LV-Networks-Rule-Based-Approach"
+      ]
+     ]
+    },
+    {
+     "title": "Balanced AC OPF for Distributed Generation",
+     "about": "An AC optimal power flow for operation and planning studies, on a small balanced MV network. It is part of our July 2021 course.",
+     "links": [
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/Balanced-AC-OPF-for-DG-Studies"
+      ]
+     ],
+     "note": "Runs in AIMMS on your own computer."
+    }
+   ]
+  },
+  {
+   "id": "networks-and-profiles",
+   "title": "Networks and Profiles for Your Studies",
+   "short": "Realistic MV and LV networks, with demand, PV and EV profiles",
+   "about": "Data to practise with or to use in your own research.",
+   "need": "",
+   "plain": true,
+   "steps": [
+    {
+     "title": "Australian MV-LV Networks",
+     "about": "Four real 22 kV networks from Victoria, two urban and two rural, with realistic LV networks down to the customer, a large pool of anonymised 30-minute residential demand profiles, and code to run time-series simulations. Provided with AusNet Services.",
+     "links": [
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/MV-LV-Networks"
+      ]
+     ]
+    },
+    {
+     "title": "EV Demand Profiles",
+     "about": "Diversified home charging profiles with a 1-minute resolution, for weekdays and weekends, based on data from the Electric Nation trial in the UK.",
+     "links": [
+      [
+       "Files on GitHub",
+       "https://github.com/Team-Nando/EV-Demand-Profiles"
+      ]
+     ]
+    },
+    {
+     "title": "UK LV Networks and Low Carbon Technology Profiles",
+     "about": "Real residential underground LV networks fully modelled in OpenDSS, with time-series profiles of demand, PV, EVs, heat pumps and micro CHP.",
+     "links": [
+      [
+       "Networks",
+       "https://www.researchgate.net/publication/283569605_Low_Voltage_Network_Models"
+      ],
+      [
+       "Profiles",
+       "https://www.researchgate.net/publication/283569487_Low_Carbon_Technology_Profiles"
+      ],
+      [
+       "Guide",
+       "https://www.researchgate.net/publication/283569482_Dissemination_Document_Low_Voltage_Networks_Models_and_Low_Carbon_Technology_Profiles"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "electric-vehicles",
+   "title": "Electric Vehicles",
+   "need": "The basics of OpenDSS and Python.",
+   "plain": true,
+   "steps": [],
+   "use": [
+    "EV Demand Profiles",
+    "Australian MV-LV Networks"
+   ]
+  }
+ ]
+}
