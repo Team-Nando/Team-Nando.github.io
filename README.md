@@ -27,4 +27,4 @@ A sheet that can't be read, or that looks wrong, is left out and the site keeps 
 
 The site is published at https://team-nando.github.io/ on every push to `main` and once a day. In the repository settings, Pages has its Source set to "GitHub Actions".
 
-The tag `before-topics` holds the website as it was before it was organised by topic.
+Commit `5a726d0` holds the website as it was before it was organised by topic.
