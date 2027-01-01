@@ -8,6 +8,7 @@ A static website for GitHub Pages. It follows the structure and wording of https
 * Topics and projects on Home: edit `content/home.json`. Each webinar and report is found by its link or, if that changed, by its title, so the numbers in the sheets can change.
 * Courses: edit `content/courses.json`. The Courses and Webinars page is built from it and from every talk that has a video link. `content/more-recordings.csv` holds recordings that are missing from the talks sheet.
 * Page text: edit `pages/*.html`. `{{heading:TITLE|PHOTO}}` is the top of a page (the photo is optional), and `{{list:NAME}}` shows a list from `content/` with search and filters.
+* Profile links at the bottom of all pages and on Contact: `PROFILES` in `build.py`.
 * Reports on the Projects page: `{{reports:NAME}}` lists the reports whose project in the reports sheet is NAME, and `{{reports:=TITLE}}` shows a single report. Reports not used by any project are only in Technical Reports.
 * Projects page: each project in `pages/projects.html` has its topics in `data-t` (hc hosting capacity, oe operating envelopes, dd data-driven, pv solar PV, ba batteries, ev electric vehicles, nm network modelling) and, in `class="has"`, the label that says what is inside. Update the label when you add a website, webinar or report.
 * Menu and footer links: edit `MENU`, `SHORT` and `FOOTER` at the top of `build.py`.

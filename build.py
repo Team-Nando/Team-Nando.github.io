@@ -31,8 +31,8 @@ MENU = [
     ("contact", "Contact", []),
 ]
 SHORT = {"invited-talks-webinars-and-tutorials": "Invited Talks", "ieee-pes-distinguished-lecturer-program-dlp": "Distinguished Lecturer"}
-FOOTER = [("Research Gate", "https://www.researchgate.net/profile/Luisnando_Ochoa"), ("GitHub", "https://github.com/Team-Nando"), ("LinkedIn", "http://www.linkedin.com/in/lochoa"),
-          ("Google Scholar", "http://scholar.google.co.uk/citations?user=IGLh94kAAAAJ"), ("Scopus", "http://www.scopus.com/authid/detail.url?authorId=9743335100")]
+PROFILES = [("Google Scholar", "https://scholar.google.com/citations?user=IGLh94kAAAAJ"), ("LinkedIn", "https://www.linkedin.com/in/lochoa"),
+            ("GitHub (tools and courses)", "https://github.com/Team-Nando"), ("Research Gate", "https://www.researchgate.net/profile/Luisnando-Ochoa-2")]
 MOVED = {"publications": "journal-papers", "research": "projects"}  # old addresses: the pages they now lead to
 PAGES = dict(p for s, t, sub in MENU for p in [(s, t), *sub] if p[0])
 esc = html.escape
@@ -277,7 +277,7 @@ def home_projects():
     return f'<ul class="projects">{"".join(out)}</ul>'
 
 
-GENERATED = {"courses": courses, "recordings": recordings, "tutorials": tutorials, "quick": quick, "topics": topics, "home-projects": home_projects}
+GENERATED = {"courses": courses, "recordings": recordings, "tutorials": tutorials, "quick": quick, "topics": topics, "home-projects": home_projects, "profiles": lambda: profiles()}
 
 
 def page(slug, preview=False, text_only=False):
@@ -313,8 +313,13 @@ def menu(current):
             '<dialog id="search" aria-label="Search this site"><form><input id="q" type="search" aria-label="Search this site" placeholder="Search this site" autocomplete="off"><button id="close" type="button">Close</button></form><p id="note" role="status"></p><ul class="hits" id="hits"></ul></dialog>')
 
 
+def profiles():
+    """Links to Nando's profiles, at the bottom of all pages and on Contact."""
+    return f'<ul class="profiles">{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{t}</a></li>" for t, u in PROFILES)}</ul>'
+
+
 def footer():
-    return (f'<footer><p>{NAME}</p><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{t}</a></li>" for t, u in FOOTER)}</ul></footer>')
+    return f'<footer><p><strong>{NAME}</strong>, The University of Melbourne <a href="contact.html">Contact</a></p>{profiles()}</footer>'
 
 
 def index():
@@ -395,7 +400,7 @@ el&&el!==v?el.scrollIntoView():scrollTo(0,0)};addEventListener('hashchange',go);
     desc = "Preview of a personal academic website on smart grids and electricity distribution networks, in teal and white with a side menu. Browse courses and webinars, research, projects, team, publications, research tools, talks, a brief CV and contact details, or search the site."
     Path(target).write_text(
         f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nando Ochoa website</title><meta name="claude:search" content="{desc}">'
-        f'{FONTS}<style>{css}</style></head><body>{relink(menu("index"))}<main id="content">{new_tab(body)}</main>{new_tab(footer())}<script>window.SITE_INDEX={json.dumps(idx, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>'
+        f'{FONTS}<style>{css}</style></head><body>{relink(menu("index"))}<main id="content">{new_tab(body)}</main>{relink(new_tab(footer()))}<script>window.SITE_INDEX={json.dumps(idx, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>'
         f'<script>{(ROOT / "static/site.js").read_text(encoding="utf-8")}</script><script>{router}</script></body></html>', encoding="utf-8")
     print("Preview", target)
 
