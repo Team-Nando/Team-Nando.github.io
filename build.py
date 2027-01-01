@@ -21,7 +21,7 @@ MENU = [
     ("courses-and-webinars", "Courses and Webinars", []),
     (None, "Research", [("projects", "Projects"), ("research-team", "Research Team"), ("team-awards", "Team Awards"),
                               ("past-team-members", "Past Team Members")]),
-    (None, "Publications and Talks", [("journal-papers", "Journal Papers"), ("conference-papers", "Conference Papers"),
+    (None, "Papers, Reports and Talks", [("journal-papers", "Journal Papers"), ("conference-papers", "Conference Papers"),
                                       ("technical-reports", "Technical Reports"), ("phdmphil-theses", "PhD/MPhil Theses"),
                                       ("invited-talks-webinars-and-tutorials", "Invited Talks, Webinars and Tutorials")]),
     ("research-tools", "Research Tools", []),
