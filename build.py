@@ -19,8 +19,8 @@ NAME = "Prof Luis(Nando) Ochoa"
 MENU = [
     ("index", "Home", []),
     ("courses-and-webinars", "Courses and Webinars", []),
-    (None, "Research", [("projects", "Projects"), ("research-team", "Research Team"), ("team-awards", "Team Awards"),
-                              ("past-team-members", "Past Team Members")]),
+    (None, "Projects and Team", [("projects", "Projects"), ("research-team", "Research Team"), ("past-team-members", "Past Team Members"),
+                              ("team-awards", "Team Awards")]),
     (None, "Papers, Reports and Talks", [("journal-papers", "Journal Papers"), ("conference-papers", "Conference Papers"),
                                       ("technical-reports", "Technical Reports"), ("phdmphil-theses", "PhD/MPhil Theses"),
                                       ("invited-talks-webinars-and-tutorials", "Invited Talks, Webinars and Tutorials")]),
