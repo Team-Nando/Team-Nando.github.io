@@ -13,7 +13,7 @@ A static website for GitHub Pages. It is organised by training topic, in teal an
 * Page text: edit `pages/*.html`. `{{heading:TITLE|PHOTO}}` is the top of a page (the photo is optional), and `{{list:NAME}}` shows a list from `content/` with search and filters.
 * Profile links at the bottom of all pages and on Contact: `PROFILES` in `build.py`.
 * Reports on the Projects page: `{{reports:NAME}}` lists the reports whose project in the reports sheet is NAME, and `{{reports:=TITLE}}` shows a single report. Reports not used by any project are only in Technical Reports.
-* Projects page: each project in `pages/projects.html` has its topics in `data-t` (hc hosting capacity, oe operating envelopes, dd data-driven, pv solar PV, ba batteries, ev electric vehicles, nm network modelling) and, in `class="has"`, the label that says what is inside. Update the label when you add a website, webinar or report.
+* Projects page: each project in `pages/projects.html` has its topics in `data-t` (hc hosting capacity, oe operating envelopes, dd data-driven and AI, pv solar PV, ba batteries, ev electric vehicles, nm network modelling) and, in `class="has"`, the label that says what is inside. Update the label when you add a website, webinar or report.
 * Menu and footer links: edit `MENU` and `SHORT` at the top of `build.py`. `MOVED` sends old addresses to the pages that replaced them.
 * Colours: the first lines of `static/style.css`. Position of the menu: `static/layout.css`, which can be replaced without touching the pages. Photos: `static/img/`.
 
