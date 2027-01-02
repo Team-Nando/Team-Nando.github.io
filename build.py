@@ -405,7 +405,7 @@ def build():
         full = NAME if slug == "index" else f"{NAME} - {title}"
         (dist / f"{slug}.html").write_text(
             f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(full)}</title>'
-            f'<meta name="description" content="{DESC}"><link rel="canonical" href="{SITE}{"" if slug == "index" else slug + ".html"}"><meta property="og:title" content="{esc(full)}"><meta property="og:image" content="{SITE}img/home-2.jpg">'
+            f'<meta name="description" content="{DESC}"><link rel="canonical" href="{SITE}{"" if slug == "index" else slug + ".html"}"><meta property="og:title" content="{esc(full)}"><meta property="og:image" content="{SITE}img/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt" content="Training Material: Solar PV and Hosting Capacity, Operating Envelopes, DER Management, Electric Vehicles, Electrical Model-Free Approaches"><meta name="twitter:card" content="summary_large_image">'
             f'<link rel="icon" href="icon.svg">{FONTS}<link rel="stylesheet" href="{versioned("style.css")}"><link rel="stylesheet" href="{versioned("layout.css")}"></head><body>\n{menu(slug)}\n<main id="content" class="p-{slug}">\n{new_tab(page(slug))}\n</main>\n{new_tab(footer())}\n<script src="{versioned("site.js")}"></script></body></html>\n', encoding="utf-8")
     for old, new in MOVED.items():
         (dist / f"{old}.html").write_text(f'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><title>{esc(PAGES[new])}</title><link rel="canonical" href="{SITE}{new}.html">'
